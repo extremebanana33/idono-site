@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Archive, ArrowUpRight, FileImage, FileText, FileVideo, LockKeyhole, Play, Settings2, Sparkles, UploadCloud, Zap } from 'lucide-react';
 
 const demoFiles = [
