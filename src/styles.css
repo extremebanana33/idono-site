@@ -11,24 +11,35 @@ button{cursor:pointer}
 .brand span{font-weight:400;color:#888;margin-left:5px}
 .admin-button{background:transparent;color:#aaa;border:1px solid #444;padding:9px 13px;font:11px 'DM Mono',monospace;letter-spacing:.12em}
 .admin-button:hover{color:#fff;border-color:#fff}
-.main-content{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px 70px}
-.wheel-stage{width:min( min(76vw,420px), 420px);aspect-ratio:1;position:relative;margin-bottom:34px}
-.wheel{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.72,.08,1);filter:drop-shadow(0 14px 32px #000)}
-.wheel-rim{fill:#080808;stroke:#fff;stroke-width:5}
-.wheel-slice{fill:#111;stroke:#fff;stroke-width:2}
-.wheel-slice.light{fill:#f4f4f4}
-.wheel-label{font:700 17px 'DM Mono',monospace;fill:#fff}
-.wheel-slice.light+.wheel-label{fill:#080808}
-.wheel-hub{fill:#080808;stroke:#fff;stroke-width:3}
-.wheel-center{fill:#fff}
-.pointer{position:absolute;z-index:2;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:27px solid #fff;filter:drop-shadow(0 2px 3px #000)}
+.main-content{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:54px 20px 80px;overflow:hidden}
+.intro{text-align:center;margin-bottom:42px}
+.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.22em;color:#777;margin:0 0 12px}
+.intro h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.06em;margin:0}
+.intro-copy{color:#888;font-size:13px;margin:13px 0 0}
+.roulette-area{width:min(100%,1000px);margin-bottom:34px}
+.roulette-window{height:236px;position:relative;overflow:hidden;border-top:1px solid #333;border-bottom:1px solid #333;background:linear-gradient(90deg,#080808 0%,transparent 13%,transparent 87%,#080808 100%)}
+.roulette-window:before,.roulette-window:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:12%;pointer-events:none}
+.roulette-window:before{left:0;background:linear-gradient(90deg,#080808,transparent)}
+.roulette-window:after{right:0;background:linear-gradient(270deg,#080808,transparent)}
+.roulette-track{height:100%;width:max-content;display:flex;align-items:center;gap:12px;will-change:transform;transition:transform 5.15s cubic-bezier(.08,.72,.08,1)}
+.roulette-track.moving{transition-duration:5.15s}
+.file-card{width:144px;flex:0 0 144px;opacity:.7;transition:opacity .2s;overflow:hidden}
+.file-preview{height:142px;width:144px;position:relative;overflow:hidden;background:#171717;border:1px solid #444}
+.file-preview img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72);user-select:none}
+.file-type{position:absolute;left:8px;bottom:8px;padding:4px 6px;background:#080808dd;color:#fff;font:9px 'DM Mono',monospace;letter-spacing:.08em}
+.file-name{font:10px 'DM Mono',monospace;color:#aaa;text-align:center;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.center-marker{position:absolute;z-index:4;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 18px #fff8;pointer-events:none}
+.center-marker span{position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:15px solid #fff}
+.roulette-caption{text-align:center;color:#666;font:9px 'DM Mono',monospace;letter-spacing:.18em;margin-top:14px}
 .spin-button{width:min(100%,300px);height:58px;background:#fff;color:#080808;border:0;font-size:14px;font-weight:800;letter-spacing:.2em;transition:background .15s,color .15s}
 .spin-button:hover:not(:disabled){background:#ccc}
 .spin-button:disabled{opacity:.65;cursor:wait}
-.result{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;text-align:center}
-.result span,.result small{font:10px 'DM Mono',monospace;color:#888;letter-spacing:.1em}
-.result strong{font-size:17px;overflow-wrap:anywhere}
+.result{display:flex;align-items:center;gap:16px;margin-top:28px;padding:12px;border:1px solid #333;width:min(100%,420px);background:#101010}
+.result>img{width:76px;height:64px;object-fit:cover}
+.result-details{display:flex;min-width:0;flex-direction:column;gap:5px}
+.result span,.result small{font:9px 'DM Mono',monospace;color:#888;letter-spacing:.06em}
+.result strong{font-size:14px;overflow-wrap:anywhere}
 .admin-panel{text-align:center}
 .admin-panel h1{font-size:34px}
 .admin-panel p{color:#888;font-size:13px}
-@media(max-width:520px){.topbar{height:64px}.wheel-stage{width:min(84vw,360px)}.main-content{padding-top:35px}.spin-button{height:54px}}
+@media(max-width:600px){.topbar{height:64px}.main-content{padding:48px 12px 64px}.intro{margin-bottom:30px}.roulette-window{height:210px}.file-preview{height:126px;width:128px}.file-card{width:128px;flex-basis:128px}.roulette-track{gap:10px}.result{max-width:100%}}
